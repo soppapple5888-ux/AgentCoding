@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sopapple588-eng | GitHub Portfolio</title>
+    <!-- 引入 Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome 圖示 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* 變數定義與設計系統 */
+        :root {
+            --bg-color: #060913;
+            --card-bg: rgba(255, 255, 255, 0.02);
+            --card-border: rgba(255, 255, 255, 0.06);
+            --card-border-hover: rgba(99, 102, 241, 0.4);
+            --text-primary: #f3f4f6;
+            --text-secondary: #9ca3af;
+            --text-muted: #6b7280;
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.15);
+            --secondary: #14b8a6;
+            --secondary-glow: rgba(20, 184, 166, 0.15);
+            --accent: #ec4899;
+            
+            --font-title: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+        }
+
+        /* 基礎重設 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-family: var(--font-body);
+            overflow-x: hidden;
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 科技極光背景效果 */
+        .aurora-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora-light {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+            mix-blend-mode: screen;
+            animation: float 20s infinite alternate ease-in-out;
+        }
+
+        .light-1 {
+            top: -10%;
+            left: -10%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, var(--primary) 0%, transparent 70%);
+        }
+
+        .light-2 {
+            bottom: -10%;
+            right: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, var(--secondary) 0%, transparent 70%);
+            animation-delay: -5s;
+        }
+
+        .light-3 {
+            top: 40%;
+            left: 50%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.15;
+            animation-delay: -10s;
+        }
+
+        /* 網格背景紋理 */
+        .grid-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.015) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.015) 1px, transparent 1px);
+            background-size: 40px 40px;
+            pointer-events: none;
+        }
+
+        /* 動畫 */
+        @keyframes float {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                transform: translate(50px, 50px) scale(1.1);
+            }
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
+        }
+
+        /* 導覽列 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 20px 40px;
+            z-index: 100;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            background: rgba(6, 9, 19, 0.7);
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s ease;
+        }
+
+        header.scrolled {
+            padding: 15px 40px;
+            background: rgba(6, 9, 19, 0.9);
+        }
+
+        .logo {
+            font-family: var(--font-title);
+            font-weight: 800;
+            font-size: 1.5rem;
+            letter-spacing: -0.5px;
+            background: linear-gradient(135deg, #fff 0%, #a5b4fc 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--primary);
+            -webkit-text-fill-color: var(--primary);
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-weight: 500;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        nav a:hover, nav a.active {
+            color: var(--text-primary);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            transition: width 0.3s ease;
+        }
+
+        nav a:hover::after, nav a.active::after {
+            width: 100%;
+        }
+
+        /* 區塊包裝 */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        section {
+            padding: 120px 0 80px 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+        }
+
+        /* 英雄區塊 */
+        #hero {
+            padding-top: 160px;
+        }
+
+        .hero-wrapper {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 24px;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+        }
+
+        .badge i {
+            animation: pulse 2s infinite;
+        }
+
+        .hero-content h1 {
+            font-family: var(--font-title);
+            font-size: 4rem;
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 20px;
+        }
+
+        .hero-content h1 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 50%, var(--accent) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .typewriter-container {
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+        }
+
+        .typewriter-cursor {
+            width: 3px;
+            height: 1.4rem;
+            background-color: var(--secondary);
+            margin-left: 5px;
+            animation: blink 0.8s infinite;
+        }
+
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .hero-desc {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            margin-bottom: 40px;
+            max-width: 600px;
+        }
+
+        .cta-group {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 14px 28px;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #4f46e5 100%);
+            color: #fff;
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.5);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.03);
+            color: var(--text-primary);
+            border: 1px solid var(--card-border);
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-secondary:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* 英雄區右側：個人檔案卡片 */
+        .profile-card-wrapper {
+            display: flex;
+            justify-content: center;
+            animation: fadeInUp 1.2s ease-out;
+        }
+
+        .profile-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 35px;
+            width: 100%;
+            max-width: 360px;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .profile-card:hover {
+            border-color: rgba(20, 184, 166, 0.3);
+            box-shadow: 0 20px 40px rgba(20, 184, 166, 0.1);
+            transform: translateY(-5px);
+        }
+
+        .profile-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+        }
+
+        .avatar-container {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            margin: 0 auto 20px auto;
+            position: relative;
+            padding: 4px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+        }
+
+        .avatar-container img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid #060913;
+        }
+
+        .status-dot {
+            position: absolute;
+            bottom: 8px;
+            right: 8px;
+            width: 16px;
+            height: 16px;
+            background-color: #22c55e;
+            border: 3px solid #060913;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #22c55e;
+        }
+
+        .profile-info {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-info h3 {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+
+        .profile-info p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        .profile-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+            border-top: 1px solid var(--card-border);
+            padding-top: 20px;
+            text-align: center;
+        }
+
+        .stat-item h4 {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text-primary);
+        }
+
+        .stat-item p {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-top: 2px;
+        }
+
+        /* 儲存庫展示區 */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-title);
+            font-size: 2.8rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            margin-bottom: 15px;
+        }
+
+        .section-header h2 span {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .section-header p {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1.05rem;
+        }
+
+        .repo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 30px;
+        }
+
+        .repo-card {
+            background: var(--card-bg);
+            border: 1px solid var(--card-border);
+            border-radius: 20px;
+            padding: 30px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            min-height: 320px;
+        }
+
+        .repo-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--card-border-hover);
+            box-shadow: 0 12px 30px rgba(99, 102, 241, 0.08);
+        }
+
+        /* 炫光效果點綴 */
+        .repo-card::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.03) 0%, transparent 60%);
+            opacity: 0;
+            transition: opacity 0.5s ease;
+            pointer-events: none;
+        }
+
+        .repo-card:hover::after {
+            opacity: 1;
+        }
+
+        .repo-top {
+            margin-bottom: 20px;
+        }
+
+        .repo-icon-wrapper {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .repo-icon {
+            width: 48px;
+            height: 48px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.25rem;
+            color: var(--primary);
+            transition: all 0.3s ease;
+        }
+
+        .repo-card:hover .repo-icon {
+            color: #fff;
+            background: var(--primary);
+            border-color: var(--primary);
+            box-shadow: 0 0 15px rgba(99, 102, 241, 0.4);
+        }
+
+        .github-link-icon {
+            color: var(--text-muted);
+            font-size: 1.2rem;
+            transition: color 0.3s ease;
+        }
+
+        .github-link-icon:hover {
+            color: var(--text-primary);
+        }
+
+        .repo-card h3 {
+            font-family: var(--font-title);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            color: var(--text-primary);
+            letter-spacing: -0.3px;
+        }
+
+        .repo-card p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-weight: 400;
+            margin-bottom: 20px;
+            display: -webkit-box;
+            -webkit-line-clamp: 4;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .repo-meta {
+            border-top: 1px solid var(--card-border);
+            padding-top: 15px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .repo-lang {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .lang-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-jupyter { background-color: #da5b0b; }
+        .dot-html { background-color: #e34c26; }
+        .dot-css { background-color: #563d7c; }
+
+        .repo-stats {
+            display: flex;
+            gap: 15px;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+        }
+
+        .repo-stats span {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        /* 聯絡區塊 */
+        #contact {
+            min-height: auto;
+            padding: 100px 0;
+            background: linear-gradient(180deg, transparent, rgba(99, 102, 241, 0.02));
+        }
+
+        .contact-box {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.02) 0%, rgba(255, 255, 255, 0.01) 100%);
+            border: 1px solid var(--card-border);
+            border-radius: 30px;
+            padding: 60px 40px;
+            text-align: center;
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-box::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.08) 0%, transparent 70%);
+            z-index: -1;
+        }
+
+        .contact-box h2 {
+            font-family: var(--font-title);
+            font-size: 2.5rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            letter-spacing: -0.5px;
+        }
+
+        .contact-box p {
+            color: var(--text-secondary);
+            max-width: 500px;
+            margin: 0 auto 35px auto;
+            font-size: 1.05rem;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+        }
+
+        .social-icon {
+            width: 56px;
+            height: 56px;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .social-icon:hover {
+            color: #fff;
+            border-color: var(--primary);
+            background: var(--primary);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.4);
+            transform: scale(1.08);
+        }
+
+        /* 頁尾 */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 30px 0;
+            text-align: center;
+            background: #04060d;
+        }
+
+        footer p {
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* 響應式設計 RWD */
+        @media (max-width: 992px) {
+            .hero-wrapper {
+                grid-template-columns: 1fr;
+                gap: 50px;
+                text-align: center;
+            }
+
+            .hero-content h1 {
+                font-size: 3.2rem;
+            }
+
+            .typewriter-container {
+                justify-content: center;
+            }
+
+            .hero-desc {
+                margin-left: auto;
+                margin-right: auto;
+            }
+
+            .cta-group {
+                justify-content: center;
+            }
+
+            .profile-card-wrapper {
+                order: -1;
+            }
+
+            header {
+                padding: 15px 25px;
+            }
+
+            header.scrolled {
+                padding: 12px 25px;
+            }
+
+            section {
+                padding: 100px 0 60px 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+
+            .typewriter-container {
+                font-size: 1.1rem;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .repo-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-box {
+                padding: 40px 20px;
+            }
+
+            nav {
+                display: none; /* 在極小螢幕下簡化導覽列 */
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 科技極光背景效果 -->
+    <div class="aurora-bg">
+        <div class="aurora-light light-1"></div>
+        <div class="aurora-light light-2"></div>
+        <div class="aurora-light light-3"></div>
+    </div>
+    
+    <!-- 網格微紋理 -->
+    <div class="grid-overlay"></div>
+
+    <!-- 導覽列 -->
+    <header id="header">
+        <div class="logo">
+            <i class="fa-brands fa-square-github"></i>
+            sopapple588-eng
+        </div>
+        <nav>
+            <ul>
+                <li><a href="#hero" class="active">首頁</a></li>
+                <li><a href="#repositories">儲存庫</a></li>
+                <li><a href="#contact">聯絡我</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- 英雄區塊 -->
+    <section id="hero">
+        <div class="container">
+            <div class="hero-wrapper">
+                <!-- 左側：個人介紹 -->
+                <div class="hero-content">
+                    <div class="badge">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i> AI & Agentic Exploration
+                    </div>
+                    <h1>探索 <span>智慧編程</span><br>與代理技術的未來</h1>
+                    
+                    <div class="typewriter-container">
+                        <span id="typewriter"></span><span class="typewriter-cursor"></span>
+                    </div>
+                    
+                    <p class="hero-desc">
+                        熱衷於探索人工智慧（AI）、自主代理編程（Agentic Coding）與工作流自動化技術。致力於將先進的智慧代理融入軟體開發流程，實現高效能、人機協同的開發體驗。
+                    </p>
+                    
+                    <div class="cta-group">
+                        <a href="#repositories" class="btn btn-primary">
+                            瀏覽我的儲存庫 <i class="fa-solid fa-arrow-down"></i>
+                        </a>
+                        <a href="https://github.com/sopapple588-eng" target="_blank" class="btn btn-secondary">
+                            <i class="fa-brands fa-github"></i> GitHub 主頁
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 右側：個人卡片 -->
+                <div class="profile-card-wrapper">
+                    <div class="profile-card">
+                        <div class="avatar-container">
+                            <img src="https://avatars.githubusercontent.com/u/241234702?v=4" alt="sopapple588-eng Avatar">
+                            <div class="status-dot"></div>
+                        </div>
+                        <div class="profile-info">
+                            <h3>sopapple588-eng</h3>
+                            <p>@sopapple588-eng</p>
+                            <p style="margin-top: 10px; font-size: 0.85rem; color: var(--text-secondary); padding: 0 10px;">
+                                專注於人工智慧模型、代理自動編程及智慧化作品開發的探索者
+                            </p>
+                        </div>
+                        <div class="profile-stats">
+                            <div class="stat-item">
+                                <h4 id="repo-count">3</h4>
+                                <p>儲存庫</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>2025</h4>
+                                <p>加入年份</p>
+                            </div>
+                            <div class="stat-item">
+                                <h4>100%</h4>
+                                <p>熱情度</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 儲存庫展示區區塊 -->
+    <section id="repositories" style="display: block; min-height: auto; padding: 100px 0;">
+        <div class="container">
+            <div class="section-header">
+                <h2>精選 <span>儲存庫展示</span></h2>
+                <p>探索我在人工智慧、代理編程及網頁應用上的探索足跡與實踐成果</p>
+            </div>
+
+            <div class="repo-grid">
+                <!-- 1. AI Repo -->
+                <div class="repo-card">
+                    <div class="repo-top">
+                        <div class="repo-icon-wrapper">
+                            <div class="repo-icon">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <a href="https://github.com/sopapple588-eng/AI" target="_blank" class="github-link-icon">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                        <h3>AI</h3>
+                        <p>這是我專注於人工智慧與機器學習實驗的起點儲存庫。裡面包含了豐富的 Jupyter Notebook 筆記與程式碼，記錄了從算法模型探索、數據分析實踐、到深度學習網路搭建的完整脈絡。是將理論轉化為實際智慧應用的核心代碼庫。</p>
+                    </div>
+                    <div class="repo-meta">
+                        <div class="repo-lang">
+                            <div class="lang-dot dot-jupyter"></div>
+                            Jupyter Notebook
+                        </div>
+                        <div class="repo-stats">
+                            <span><i class="fa-solid fa-cube"></i> 630 KB</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2. Agentic-Coding Repo -->
+                <div class="repo-card">
+                    <div class="repo-top">
+                        <div class="repo-icon-wrapper">
+                            <div class="repo-icon" style="color: var(--secondary);">
+                                <i class="fa-solid fa-robot"></i>
+                            </div>
+                            <a href="https://github.com/sopapple588-eng/Agentic-Coding" target="_blank" class="github-link-icon">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                        <h3>Agentic-Coding</h3>
+                        <p>專注於「自主代理編程（Agentic Coding）」技術的實驗陣地。旨在探索如何讓 AI 代理（Agents）理解複雜的業務邏輯，並能自主完成程式碼編寫、除錯運行及最佳化迭代。將傳統開發與前沿 Agentic 流程融合，解鎖軟體工程新範式。</p>
+                    </div>
+                    <div class="repo-meta">
+                        <div class="repo-lang">
+                            <div class="lang-dot dot-html"></div>
+                            HTML / JavaScript
+                        </div>
+                        <div class="repo-stats">
+                            <span><i class="fa-solid fa-bolt"></i> 輕量級</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3. AgentCoding Repo -->
+                <div class="repo-card">
+                    <div class="repo-top">
+                        <div class="repo-icon-wrapper">
+                            <div class="repo-icon" style="color: var(--accent);">
+                                <i class="fa-solid fa-laptop-code"></i>
+                            </div>
+                            <a href="https://github.com/sopapple588-eng/AgentCoding" target="_blank" class="github-link-icon">
+                                <i class="fa-brands fa-github"></i>
+                            </a>
+                        </div>
+                        <h3>AgentCoding</h3>
+                        <p>此專案為您的個人專屬 GitHub Portfolio 作品集入口網頁。將您的技術軌跡、開發理念與前沿美學（包含深色極光毛玻璃風、響應式佈局及流暢微動畫）完美結合。已透過 GitHub Pages 進行全面部署，為所有來訪者提供最吸睛的視覺與交互體驗。</p>
+                    </div>
+                    <div class="repo-meta">
+                        <div class="repo-lang">
+                            <div class="lang-dot dot-css"></div>
+                            HTML / Vanilla CSS
+                        </div>
+                        <div class="repo-stats">
+                            <span><i class="fa-solid fa-circle-check"></i> Pages 部署</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 聯絡與引導 -->
+    <section id="contact">
+        <div class="container">
+            <div class="contact-box">
+                <h2>與我建立連結</h2>
+                <p>對我的專案感興趣，或有 AI / Agent 相關技術合作的構想？歡迎追蹤我的 GitHub 或前往儲存庫留下您的星標！</p>
+                <div class="social-links">
+                    <a href="https://github.com/sopapple588-eng" target="_blank" class="social-icon" title="GitHub 個人檔案">
+                        <i class="fa-brands fa-github"></i>
+                    </a>
+                    <a href="https://github.com/sopapple588-eng/AgentCoding" target="_blank" class="social-icon" title="本網頁儲存庫">
+                        <i class="fa-solid fa-code"></i>
+                    </a>
+                    <a href="mailto:sopapple588@example.com" class="social-icon" title="發送郵件 (模擬)">
+                        <i class="fa-solid fa-envelope"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 頁尾 -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 sopapple588-eng. Designed with <i class="fa-solid fa-heart" style="color: var(--accent);"></i> and Powered by Antigravity AI Agent.</p>
+        </div>
+    </footer>
+
+    <!-- 打字機與捲動效果 JavaScript -->
+    <script>
+        // 1. 打字機效果
+        const words = [
+            "AI 與智慧模型探索者",
+            "Agentic Coding 研究員",
+            "熱衷於工作流自動化"
+        ];
+        let i = 0;
+        let timer;
+
+        function typingEffect() {
+            let word = words[i].split("");
+            var loopTyping = function() {
+                if (word.length > 0) {
+                    document.getElementById('typewriter').innerHTML += word.shift();
+                } else {
+                    timer = setTimeout(deletingEffect, 2000);
+                    return false;
+                }
+                timer = setTimeout(loopTyping, 100);
+            };
+            loopTyping();
+        }
+
+        function deletingEffect() {
+            let word = words[i].split("");
+            var loopDeleting = function() {
+                if (word.length > 0) {
+                    word.pop();
+                    document.getElementById('typewriter').innerHTML = word.join("");
+                } else {
+                    if (words.length > (i + 1)) {
+                        i++;
+                    } else {
+                        i = 0;
+                    }
+                    timer = setTimeout(typingEffect, 500);
+                    return false;
+                }
+                timer = setTimeout(loopDeleting, 60);
+            };
+            loopDeleting();
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            typingEffect();
+        });
+
+        // 2. 導覽列捲動變色與 active 鏈接動態切換
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+
+            // 根據滾動位置動態更新 Active class
+            const sections = document.querySelectorAll('section');
+            const navLinks = document.querySelectorAll('nav a');
+            
+            let currentSectionId = 'hero';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop - 150;
+                if (window.scrollY >= sectionTop) {
+                    currentSectionId = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${currentSectionId}`) {
+                    link.classList.add('active');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

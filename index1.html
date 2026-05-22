@@ -1,0 +1,1081 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>sopapple588-eng | UI/UX Pro Max Portfolio</title>
+    <!-- Google Fonts 專業字體配對：Outfit (標題) + Inter (內文) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome 專業向量圖示 (無 Emoji 規範) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* UI/UX Pro Max 設計系統 token 宣告 */
+        :root {
+            --bg-dark: #030712;
+            --card-base: rgba(255, 255, 255, 0.015);
+            --card-border: rgba(255, 255, 255, 0.05);
+            --card-border-glow: rgba(99, 102, 241, 0.35);
+            --text-main: #f9fafb;
+            --text-sub: #9ca3af;
+            --text-dark: #6b7280;
+            
+            --brand-primary: #6366f1;       /* Indigo */
+            --brand-secondary: #14b8a6;     /* Teal */
+            --brand-accent: #ec4899;        /* Pink */
+            
+            --font-title: 'Outfit', sans-serif;
+            --font-body: 'Inter', sans-serif;
+            
+            --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-bounce: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+
+        /* 基礎樣式重設 */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-main);
+            font-family: var(--font-body);
+            line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* 網格背景與發光極光點綴 */
+        .aurora-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -2;
+            overflow: hidden;
+            pointer-events: none;
+        }
+
+        .aurora-blur {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(140px);
+            opacity: 0.3;
+            mix-blend-mode: screen;
+            animation: aurora-float 25s infinite alternate ease-in-out;
+        }
+
+        .aurora-blue {
+            top: -15%;
+            left: -10%;
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, var(--brand-primary) 0%, transparent 70%);
+        }
+
+        .aurora-teal {
+            bottom: -15%;
+            right: -10%;
+            width: 800px;
+            height: 800px;
+            background: radial-gradient(circle, var(--brand-secondary) 0%, transparent 70%);
+            animation-delay: -7s;
+        }
+
+        @keyframes aurora-float {
+            0% { transform: translate(0, 0) scale(1); }
+            100% { transform: translate(80px, 60px) scale(1.15); }
+        }
+
+        .grid-texture {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            z-index: -1;
+            background-image: 
+                linear-gradient(rgba(255, 255, 255, 0.01) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.01) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+        }
+
+        /* 頂部極簡導覽列 */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 24px 60px;
+            z-index: 100;
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            background: rgba(3, 7, 18, 0.65);
+            border-bottom: 1px solid var(--card-border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo-area {
+            font-family: var(--font-title);
+            font-weight: 900;
+            font-size: 1.6rem;
+            letter-spacing: -1px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: linear-gradient(135deg, #fff 0%, #cbd5e1 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .logo-area i {
+            color: var(--brand-primary);
+            -webkit-text-fill-color: var(--brand-primary);
+        }
+
+        .nav-links ul {
+            display: flex;
+            list-style: none;
+            gap: 36px;
+        }
+
+        .nav-links a {
+            color: var(--text-sub);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: var(--transition-smooth);
+            position: relative;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: var(--text-main);
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -6px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+            transition: var(--transition-smooth);
+        }
+
+        .nav-links a:hover::after, .nav-links a.active::after {
+            width: 100%;
+        }
+
+        /* 主要 Bento Grid 佈局 */
+        main {
+            max-width: 1200px;
+            margin: 140px auto 80px auto;
+            padding: 0 24px;
+        }
+
+        .bento-container {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            grid-auto-rows: minmax(180px, auto);
+        }
+
+        /* 統一 Bento 卡片基底 */
+        .bento-card {
+            background: var(--card-base);
+            border: 1px solid var(--card-border);
+            border-radius: 24px;
+            padding: 36px;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            position: relative;
+            overflow: hidden;
+            transition: var(--transition-bounce);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        /* 滑鼠懸浮 3D 輕微傾斜與邊框高亮 */
+        .bento-card:hover {
+            transform: translateY(-4px) scale(1.01);
+            border-color: var(--card-border-glow);
+            box-shadow: 0 12px 36px rgba(99, 102, 241, 0.06);
+        }
+
+        /* 互動按鈕的物理按壓縮放反饋 */
+        .btn-pressable {
+            transition: var(--transition-smooth);
+            cursor: pointer;
+        }
+
+        .btn-pressable:active {
+            transform: scale(0.95);
+        }
+
+        /* 1. 個人英雄看板 (Hero Card, 跨 8 欄, 高度 2 單位) */
+        .card-hero {
+            grid-column: span 8;
+            grid-row: span 2;
+            justify-content: center;
+        }
+
+        .hero-top-info {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .hero-avatar {
+            width: 96px;
+            height: 96px;
+            border-radius: 50%;
+            padding: 3px;
+            background: linear-gradient(135deg, var(--brand-primary), var(--brand-secondary));
+            position: relative;
+        }
+
+        .hero-avatar img {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #030712;
+        }
+
+        .hero-avatar::after {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            right: 4px;
+            width: 16px;
+            height: 16px;
+            background-color: #22c55e;
+            border: 3px solid #030712;
+            border-radius: 50%;
+            box-shadow: 0 0 12px #22c55e;
+        }
+
+        .hero-titles h2 {
+            font-family: var(--font-title);
+            font-size: 2.2rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #fff 0%, #94a3b8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            color: #a5b4fc;
+            font-size: 0.8rem;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 100px;
+            margin-top: 4px;
+            text-transform: uppercase;
+        }
+
+        .hero-statement h1 {
+            font-family: var(--font-title);
+            font-size: 3.2rem;
+            font-weight: 900;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 16px;
+        }
+
+        .hero-statement h1 span {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-typewriter-box {
+            font-size: 1.25rem;
+            font-weight: 500;
+            color: var(--text-sub);
+            margin-bottom: 24px;
+            height: 32px;
+            display: flex;
+            align-items: center;
+        }
+
+        .cursor-blink {
+            width: 3px;
+            height: 1.25rem;
+            background-color: var(--brand-secondary);
+            margin-left: 5px;
+            animation: cursor-blink-anim 0.8s infinite;
+        }
+
+        @keyframes cursor-blink-anim {
+            50% { opacity: 0; }
+        }
+
+        .hero-intro-text {
+            color: var(--text-sub);
+            font-size: 1.05rem;
+            max-width: 650px;
+        }
+
+        /* 2. 聯絡社群看板 (Connect Card, 跨 4 欄, 高度 2 單位) */
+        .card-connect {
+            grid-column: span 4;
+            grid-row: span 2;
+            justify-content: space-between;
+            background: radial-gradient(circle at top right, rgba(99, 102, 241, 0.03), transparent 70%), var(--card-base);
+        }
+
+        .connect-top h3 {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .connect-top p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+        }
+
+        .connect-links-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .connect-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            padding: 16px;
+            border-radius: 16px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: var(--transition-bounce);
+        }
+
+        .btn-github-theme {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, #4f46e5 100%);
+            color: #fff;
+            box-shadow: 0 4px 16px rgba(99, 102, 241, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .btn-github-theme:hover {
+            box-shadow: 0 6px 24px rgba(99, 102, 241, 0.4);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline-theme {
+            background: rgba(255, 255, 255, 0.02);
+            color: var(--text-main);
+            border: 1px solid var(--card-border);
+        }
+
+        .btn-outline-theme:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: rgba(255, 255, 255, 0.15);
+            transform: translateY(-2px);
+        }
+
+        /* 3. 技術技能樹 (Skills Card, 跨 4 欄, 高度 1.5 單位) */
+        .card-skills {
+            grid-column: span 4;
+            grid-row: span 1.5;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+
+        .card-skills h3, .card-stats h3, .card-timeline h3 {
+            font-family: var(--font-title);
+            font-size: 1.3rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: var(--text-main);
+        }
+
+        .card-skills h3 i { color: var(--brand-primary); }
+        .card-stats h3 i { color: var(--brand-secondary); }
+        .card-timeline h3 i { color: var(--brand-accent); }
+
+        .skills-tag-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+
+        .skill-pill {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid var(--card-border);
+            color: var(--text-sub);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: var(--transition-smooth);
+        }
+
+        .skill-pill:hover {
+            background: rgba(99, 102, 241, 0.08);
+            border-color: rgba(99, 102, 241, 0.3);
+            color: var(--text-main);
+            transform: translateY(-2px);
+        }
+
+        .skill-pill i {
+            font-size: 0.8rem;
+        }
+
+        /* 4. 數據統計卡片 (Stats Card, 跨 4 欄, 高度 1.5 單位) */
+        .card-stats {
+            grid-column: span 4;
+            grid-row: span 1.5;
+            justify-content: flex-start;
+            gap: 24px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 12px;
+            text-align: center;
+        }
+
+        .stat-box {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--card-border);
+            padding: 16px 10px;
+            border-radius: 16px;
+            transition: var(--transition-smooth);
+        }
+
+        .stat-box:hover {
+            border-color: rgba(20, 184, 166, 0.2);
+            background: rgba(20, 184, 166, 0.02);
+        }
+
+        .stat-num {
+            font-family: var(--font-title);
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--brand-secondary);
+            margin-bottom: 4px;
+        }
+
+        .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-sub);
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .radar-simulated {
+            border-top: 1px solid var(--card-border);
+            padding-top: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            color: var(--text-sub);
+        }
+
+        .radar-bar-container {
+            width: 65%;
+            height: 6px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .radar-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--brand-primary), var(--brand-secondary));
+            border-radius: 10px;
+            width: 100%;
+            animation: pulse-fill 3s infinite alternate ease-in-out;
+        }
+
+        /* 5. 探索時間線 (Timeline Card, 跨 4 欄, 高度 1.5 單位) */
+        .card-timeline {
+            grid-column: span 4;
+            grid-row: span 1.5;
+            justify-content: flex-start;
+            gap: 20px;
+        }
+
+        .timeline-steps {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            margin-top: 8px;
+            position: relative;
+            padding-left: 16px;
+        }
+
+        .timeline-steps::before {
+            content: '';
+            position: absolute;
+            top: 6px;
+            left: 5px;
+            width: 2px;
+            height: calc(100% - 12px);
+            background: rgba(255, 255, 255, 0.06);
+        }
+
+        .timeline-step {
+            position: relative;
+            font-size: 0.85rem;
+        }
+
+        .timeline-step::before {
+            content: '';
+            position: absolute;
+            top: 5px;
+            left: -15px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: var(--brand-accent);
+            border: 2px solid var(--bg-dark);
+            box-shadow: 0 0 8px var(--brand-accent);
+        }
+
+        .timeline-step.step-2::before {
+            background-color: var(--brand-secondary);
+            box-shadow: 0 0 8px var(--brand-secondary);
+        }
+
+        .timeline-step.step-3::before {
+            background-color: var(--brand-primary);
+            box-shadow: 0 0 8px var(--brand-primary);
+        }
+
+        .time-label {
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 2px;
+        }
+
+        .time-desc {
+            color: var(--text-sub);
+            font-size: 0.8rem;
+        }
+
+        /* 6. Repositories 大展廳 (全寬 12 欄, 高度自動) */
+        .repos-showcase-title {
+            grid-column: span 12;
+            text-align: center;
+            margin-top: 36px;
+            margin-bottom: 12px;
+        }
+
+        .repos-showcase-title h2 {
+            font-family: var(--font-title);
+            font-size: 2.4rem;
+            font-weight: 900;
+            letter-spacing: -1px;
+        }
+
+        .repos-showcase-title h2 span {
+            background: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-secondary) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .repos-showcase-title p {
+            color: var(--text-sub);
+            margin-top: 8px;
+            font-size: 1.05rem;
+        }
+
+        .card-repo {
+            grid-column: span 4;
+            min-height: 360px;
+            justify-content: space-between;
+            transition: var(--transition-bounce);
+        }
+
+        .repo-card-top {
+            width: 100%;
+        }
+
+        .repo-badge-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .repo-icon-box {
+            width: 52px;
+            height: 52px;
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--card-border);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.4rem;
+            color: var(--brand-primary);
+            transition: var(--transition-smooth);
+        }
+
+        .card-repo:hover .repo-icon-box {
+            color: #fff;
+            background: var(--brand-primary);
+            border-color: var(--brand-primary);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.45);
+        }
+
+        .card-repo.repo-2:hover .repo-icon-box {
+            background: var(--brand-secondary);
+            border-color: var(--brand-secondary);
+            box-shadow: 0 0 20px rgba(20, 184, 166, 0.45);
+        }
+
+        .card-repo.repo-3:hover .repo-icon-box {
+            background: var(--brand-accent);
+            border-color: var(--brand-accent);
+            box-shadow: 0 0 20px rgba(236, 72, 153, 0.45);
+        }
+
+        .repo-link {
+            color: var(--text-dark);
+            font-size: 1.3rem;
+            transition: var(--transition-smooth);
+        }
+
+        .repo-link:hover {
+            color: var(--text-main);
+        }
+
+        .card-repo h4 {
+            font-family: var(--font-title);
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+            margin-bottom: 12px;
+        }
+
+        .card-repo p {
+            color: var(--text-sub);
+            font-size: 0.95rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 5;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            line-height: 1.5;
+        }
+
+        .repo-card-bottom {
+            width: 100%;
+            border-top: 1px solid var(--card-border);
+            padding-top: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .repo-lang-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            color: var(--text-sub);
+        }
+
+        .lang-dot-vector {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+        }
+
+        .dot-jupyter-v { background-color: #da5b0b; }
+        .dot-html-v { background-color: #e34c26; }
+        .dot-css-v { background-color: #6366f1; }
+
+        .repo-size-info {
+            font-size: 0.85rem;
+            color: var(--text-dark);
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        /* 底部聯絡引導與版權 */
+        footer {
+            border-top: 1px solid var(--card-border);
+            padding: 40px 0;
+            text-align: center;
+            background: #02040a;
+            margin-top: 100px;
+        }
+
+        footer p {
+            color: var(--text-dark);
+            font-size: 0.9rem;
+        }
+
+        /* RWD 響應式優化 */
+        @media (max-width: 1024px) {
+            .bento-container {
+                grid-template-columns: repeat(8, 1fr);
+            }
+            .card-hero { grid-column: span 8; }
+            .card-connect { grid-column: span 8; grid-row: span 1; }
+            .card-skills { grid-column: span 4; }
+            .card-stats { grid-column: span 4; }
+            .card-timeline { grid-column: span 8; }
+            .card-repo { grid-column: span 4; }
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 16px 24px;
+            }
+            .nav-links {
+                display: none; /* 簡化手機端導覽 */
+            }
+            main {
+                margin-top: 100px;
+                padding: 0 16px;
+            }
+            .bento-container {
+                grid-template-columns: 1fr;
+                gap: 16px;
+            }
+            .card-hero, .card-connect, .card-skills, .card-stats, .card-timeline, .card-repo, .repos-showcase-title {
+                grid-column: span 1;
+                grid-row: span 1;
+                min-height: auto;
+                padding: 24px;
+            }
+            .hero-statement h1 {
+                font-size: 2.2rem;
+            }
+            .hero-top-info {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 16px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 發光極光背景 -->
+    <div class="aurora-container">
+        <div class="aurora-blur aurora-blue"></div>
+        <div class="aurora-blur aurora-teal"></div>
+    </div>
+    
+    <!-- 細緻網格紋理 -->
+    <div class="grid-texture"></div>
+
+    <!-- 頂部極簡磨砂導覽列 -->
+    <header>
+        <div class="logo-area">
+            <i class="fa-brands fa-square-github"></i>
+            sopapple588-eng
+        </div>
+        <nav class="nav-links">
+            <ul>
+                <li><a href="#" class="active">首頁</a></li>
+                <li><a href="#repos-showcase">精選展廳</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Bento Grid 主板 -->
+    <main>
+        <div class="bento-container">
+            
+            <!-- 1. 個人英雄看板 -->
+            <div class="bento-card card-hero">
+                <div class="hero-top-info">
+                    <div class="hero-avatar">
+                        <img src="https://avatars.githubusercontent.com/u/241234702?v=4" alt="Avatar">
+                    </div>
+                    <div class="hero-titles">
+                        <h2>sopapple588-eng</h2>
+                        <div class="hero-badge">
+                            <i class="fa-solid fa-wand-magic-sparkles"></i> UI/UX Pro Max Edition
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-statement">
+                    <h1>探索 <span>智慧編程</span><br>與代理技術的未來</h1>
+                    <div class="hero-typewriter-box">
+                        <span id="typewriter-v"></span><span class="cursor-blink"></span>
+                    </div>
+                    <p class="hero-intro-text">
+                        熱衷於探索人工智慧（AI）、自主代理編程（Agentic Coding）與工作流自動化技術。致力於將先進的智慧代理融入軟體開發流程，實現高效能、人機協同的開發體驗。
+                    </p>
+                </div>
+            </div>
+
+            <!-- 2. 社群與聯絡門戶 -->
+            <div class="bento-card card-connect">
+                <div class="connect-top">
+                    <h3>與我建立連結</h3>
+                    <p>對我的專案感興趣，或有 AI / Agent 相關技術合作的構想？歡迎追蹤我的 GitHub 或與我聯繫！</p>
+                </div>
+                <div class="connect-links-grid">
+                    <a href="https://github.com/sopapple588-eng" target="_blank" class="connect-btn btn-github-theme btn-pressable">
+                        <i class="fa-brands fa-github"></i> 前往 GitHub 個人檔案
+                    </a>
+                    <a href="https://github.com/sopapple588-eng/AgentCoding" target="_blank" class="connect-btn btn-outline-theme btn-pressable">
+                        <i class="fa-solid fa-code"></i> 本網頁儲存庫
+                    </a>
+                </div>
+            </div>
+
+            <!-- 3. 技術技能樹 -->
+            <div class="bento-card card-skills">
+                <h3><i class="fa-solid fa-code-branch"></i> 智慧化技能樹</h3>
+                <div class="skills-tag-cloud">
+                    <span class="skill-pill"><i class="fa-solid fa-brain" style="color: var(--brand-primary);"></i> AI Models</span>
+                    <span class="skill-pill"><i class="fa-solid fa-network-wired" style="color: var(--brand-secondary);"></i> Agentic Workflow</span>
+                    <span class="skill-pill"><i class="fa-solid fa-gears" style="color: var(--brand-accent);"></i> Auto Code Gen</span>
+                    <span class="skill-pill"><i class="fa-solid fa-book" style="color: #da5b0b;"></i> Jupyter Notebooks</span>
+                    <span class="skill-pill"><i class="fa-solid fa-laptop-code" style="color: var(--brand-primary);"></i> Full-Stack Web</span>
+                    <span class="skill-pill"><i class="fa-solid fa-plug" style="color: var(--brand-secondary);"></i> API Integrations</span>
+                </div>
+            </div>
+
+            <!-- 4. 數據統計卡片 -->
+            <div class="bento-card card-stats">
+                <h3><i class="fa-solid fa-chart-simple"></i> 統計數據</h3>
+                <div class="stats-grid">
+                    <div class="stat-box">
+                        <div class="stat-num">3</div>
+                        <div class="stat-label">儲存庫</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">2025</div>
+                        <div class="stat-label">加入年份</div>
+                    </div>
+                    <div class="stat-box">
+                        <div class="stat-num">100%</div>
+                        <div class="stat-label">熱情度</div>
+                    </div>
+                </div>
+                <div class="radar-simulated">
+                    <span>專注於智慧化探索</span>
+                    <div class="radar-bar-container">
+                        <div class="radar-bar-fill"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 5. 個人探索時間線 -->
+            <div class="bento-card card-timeline">
+                <h3><i class="fa-solid fa-timeline"></i> 探索藍圖</h3>
+                <div class="timeline-steps">
+                    <div class="timeline-step step-1">
+                        <div class="time-label">2025 Q4 — 踏入 AI</div>
+                        <div class="time-desc">建立 AI 實驗庫，記錄機器學習與數據模型探索</div>
+                    </div>
+                    <div class="timeline-step step-2">
+                        <div class="time-label">2026 Q2 — 代理研究</div>
+                        <div class="time-desc">深入 Agentic-Coding，探索代理自主編程的理論與實踐</div>
+                    </div>
+                    <div class="timeline-step step-3">
+                        <div class="time-label">2026 Q2+ — 作品門戶</div>
+                        <div class="time-desc">部署精美 Bento 作品集門戶，實踐智慧化前端部署</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. Repositories 展廳標題 -->
+            <div class="repos-showcase-title" id="repos-showcase">
+                <h2>精選 <span>儲存庫展廳</span></h2>
+                <p>以最細緻的設計規範，展現我在人工智慧與代理編程上的探索脈絡</p>
+            </div>
+
+            <!-- Repo 1: AI -->
+            <div class="bento-card card-repo repo-1">
+                <div class="repo-card-top">
+                    <div class="repo-badge-row">
+                        <div class="repo-icon-box">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <a href="https://github.com/sopapple588-eng/AI" target="_blank" class="repo-link">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                    <h4>AI</h4>
+                    <p>這是我專注於人工智慧與機器學習實驗的起點儲存庫。裡面包含了豐富的 Jupyter Notebook 筆記與程式碼，記錄了從算法模型探索、數據分析實踐、到深度學習網路搭建的完整脈絡。是將理論轉化為實際智慧應用的核心代碼庫。</p>
+                </div>
+                <div class="repo-card-bottom">
+                    <div class="repo-lang-indicator">
+                        <div class="lang-dot-vector dot-jupyter-v"></div>
+                        Jupyter Notebook
+                    </div>
+                    <div class="repo-size-info">
+                        <i class="fa-solid fa-database"></i> 630 KB
+                    </div>
+                </div>
+            </div>
+
+            <!-- Repo 2: Agentic-Coding -->
+            <div class="bento-card card-repo repo-2">
+                <div class="repo-card-top">
+                    <div class="repo-badge-row">
+                        <div class="repo-icon-box" style="color: var(--brand-secondary);">
+                            <i class="fa-solid fa-robot"></i>
+                        </div>
+                        <a href="https://github.com/sopapple588-eng/Agentic-Coding" target="_blank" class="repo-link">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                    <h4>Agentic-Coding</h4>
+                    <p>專注於「自主代理編程（Agentic Coding）」技術的實驗陣地。旨在探索如何讓 AI 代理（Agents）理解複雜的業務邏輯，並能自主完成程式碼編寫、除錯運行及最佳化迭代。將傳統開發與前沿 Agentic 流程融合，解鎖軟體工程新範式。</p>
+                </div>
+                <div class="repo-card-bottom">
+                    <div class="repo-lang-indicator">
+                        <div class="lang-dot-vector dot-html-v"></div>
+                        HTML / JavaScript
+                    </div>
+                    <div class="repo-size-info">
+                        <i class="fa-solid fa-bolt"></i> 輕量級
+                    </div>
+                </div>
+            </div>
+
+            <!-- Repo 3: AgentCoding -->
+            <div class="bento-card card-repo repo-3">
+                <div class="repo-card-top">
+                    <div class="repo-badge-row">
+                        <div class="repo-icon-box" style="color: var(--brand-accent);">
+                            <i class="fa-solid fa-laptop-code"></i>
+                        </div>
+                        <a href="https://github.com/sopapple588-eng/AgentCoding" target="_blank" class="repo-link">
+                            <i class="fa-brands fa-github"></i>
+                        </a>
+                    </div>
+                    <h4>AgentCoding</h4>
+                    <p>此專案為您的個人專屬 GitHub Portfolio 作品集入口網頁。將您的技術軌跡、開發理念與前沿美學（包含深色極光毛玻璃風、響應式佈局及流暢微動畫）完美結合。已透過 GitHub Pages 進行全面部署，為所有來訪者提供最吸睛的視覺與交互體驗。</p>
+                </div>
+                <div class="repo-card-bottom">
+                    <div class="repo-lang-indicator">
+                        <div class="lang-dot-vector dot-css-v"></div>
+                        HTML / Vanilla CSS
+                    </div>
+                    <div class="repo-size-info">
+                        <i class="fa-solid fa-circle-check"></i> Pages 部署
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- 底部與版權 -->
+    <footer>
+        <p>&copy; 2026 sopapple588-eng. Powered by UI/UX Pro Max Skill & Antigravity IDE.</p>
+    </footer>
+
+    <!-- 互動 JavaScript：打字機與滑鼠跟隨流光效果 -->
+    <script>
+        // 1. 打字機動態效果
+        const textArray = [
+            "AI 與智慧模型探索者",
+            "Agentic Coding 研究員",
+            "熱衷於工作流自動化"
+        ];
+        let textIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const typewriterEl = document.getElementById('typewriter-v');
+
+        function handleTypewriter() {
+            const currentText = textArray[textIndex];
+            if (isDeleting) {
+                typewriterEl.innerHTML = currentText.substring(0, charIndex - 1);
+                charIndex--;
+            } else {
+                typewriterEl.innerHTML = currentText.substring(0, charIndex + 1);
+                charIndex++;
+            }
+
+            let typeSpeed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIndex === currentText.length) {
+                typeSpeed = 2000; // 停頓
+                isDeleting = true;
+            } else if (isDeleting && charIndex === 0) {
+                isDeleting = false;
+                textIndex = (textIndex + 1) % textArray.length;
+                typeSpeed = 400; // 準備開始下一個詞
+            }
+
+            setTimeout(handleTypewriter, typeSpeed);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            handleTypewriter();
+        });
+
+        // 2. 滑鼠跟隨流光背景與邊框高亮 (Mouse-Follow Glow)
+        const bentoCards = document.querySelectorAll('.bento-card');
+
+        bentoCards.forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left; // 滑鼠在卡片內的 X 坐標
+                const y = e.clientY - rect.top;  // 滑鼠在卡片內的 Y 坐標
+
+                // 動態設定 CSS 自定義變數
+                card.style.setProperty('--mouse-x', `${x}px`);
+                card.style.setProperty('--mouse-y', `${y}px`);
+                
+                // 動態套用滑鼠流光背景
+                card.style.background = `radial-gradient(600px circle at ${x}px ${y}px, rgba(99, 102, 241, 0.05), transparent 40%), var(--card-base)`;
+                card.style.borderColor = `rgba(99, 102, 241, 0.25)`;
+            });
+
+            card.addEventListener('mouseleave', () => {
+                // 滑鼠移出時恢復預設值
+                card.style.background = 'var(--card-base)';
+                card.style.borderColor = 'var(--card-border)';
+            });
+        });
+    </script>
+</body>
+</html>
